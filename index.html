@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toy City – Order Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #2d3748;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo::before {
+      content: "🎮";
+      font-size: 28px;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      padding: 28px;
+      margin-bottom: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #1a202c;
+      margin-bottom: 20px;
+      font-size: 26px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 12px;
+      display: in-block;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    input, select {
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    input:focus, select:focus {
+      out: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.primary {
+      background: ar-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: ar-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #fff;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    button.ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #fff;
+    }
+
+    button.success {
+      background: ar-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: #fff;
+    }
+
+    button.warning {
+      background: ar-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+      color: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 16px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: ar-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr {
+      background: #fff;
+      transition: background 0.2s;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f7fafc;
+    }
+
+    tbody tr:hover {
+      background: #edf2f7;
+    }
+
+    td {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tfoot {
+      background: #f7fafc;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: in-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      background: ar-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+
+    .badge.success {
+      background: ar-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .badge.warning {
+      background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+    }
+
+    .muted {
+      color: #718096;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .info-box {
+      background: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-weight: 500;
+    }
+
+    .alert.error {
+      background: #fed7d7;
+      color: #c53030;
+      border-left: 4px solid #c53030;
+    }
+
+    .alert.success {
+      background: #c6f6d5;
+      color: #22543d;
+      border-left: 4px solid #22543d;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .order-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .booking-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a202c;
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .row {
+        flex-direction: column;
+      }
+
+      input, select, button {
+        width: 100%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 10px 8px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      header, nav, button, .card {
+        box-shadow: none;
+      }
+
+      button, nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">Toy City – Order Portal</div>
+      <nav>
+        <button class="ghost" onclick="showTab('tabCustomer')">🔍 สำหรับลูกค้า</button>
+        <button class="ghost" onclick="showTab('tabAdmin')">⚙️ สำหรับ Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Customer Tab -->
+    <div id="tabCustomer" class="card">
+      <h2>🔎 ติดตามสถานะคำสั่งจอง</h2>
+      <div class="info-box">
+        <strong>วิธีใช้งาน:</strong> กรอกหมายเลขจองของคุณ (5 หลัก) เพื่อตรวจสอบสถานะคำสั่งซื้อ
+      </div>
+      <div class="row">
+        <input 
+          id="c-booking" 
+          placeholder="กรอกหมายเลขจอง 5 หลัก (เช่น 51234)" 
+          maxlength="5"
+          onkeypress="if(event.key==='Enter') customerLookup()"
+        />
+        <button class="primary" onclick="customerLookup()">🔍 เช็คสถานะ</button>
+      </div>
+      <div id="c-result"></div>
+    </div>
+
+    <!-- Admin Tab -->
+    <div id="tabAdmin" class="card" style="display:none">
+      <h2>⚙️ Admin Console</h2>
+      
+      <div id="adminLogin">
+        <div class="info-box">
+          <strong>เข้าสู่ระบบ Admin:</strong> กรอกรหัสผ่านเพื่อจัดการคำสั่งซื้อทั้งหมด
+        </div>
+        <div class="row">
+          <input 
+            id="a-pass" 
+            type="password" 
+            placeholder="รหัสผ่าน Admin"
+            onkeypress="if(event.key==='Enter') adminLogin()"
+          />
+          <button class="secondary" onclick="adminLogin()">🔐 เข้าสู่ระบบ</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" style="display:none">
+        <div class="row" style="margin:16px 0">
+          <button class="success" onclick="loadOrders()">🔄 รีเฟรชรายการ</button>
+          <button class="warning" onclick="adminLogout()">🚪 ออกจากระบบ</button>
+        </div>
+        <div id="a-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // *** ต้องแทนที่ URL นี้ด้วย URL ของ GAS Web App ที่คุณ Deploy แล้ว ***
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwUyTGhlwsmWuCHpLaFq89OJiarSjXwuRZGl59qeChR6FE4ZbtBLeCFitgnY8Al6HhFKA/exec';
+    const ADMIN_PASS = '6515';
+
+    // เก็บ admin key ใน memory แทน localStorage
+    let adminKey = null;
+
+    // Tabs Management
+    function showTab(id) {
+      document.getElementById('tabCustomer').style.display = (id === 'tabCustomer') ? 'block' : 'none';
+      document.getElementById('tabAdmin').style.display = (id === 'tabAdmin') ? 'block' : 'none';
+    }
+
+    // ============ CUSTOMER FUNCTIONS ============
+    async function customerLookup() {
+      const booking = document.getElementById('c-booking').value.trim();
+      const resultDiv = document.getElementById('c-result');
+      
+      if (!booking) {
+        resultDiv.innerHTML = '<div class="alert error">❌ กรุณากรอกหมายเลขจอง</div>';
+        return;
+      }
+
+      resultDiv.innerHTML = '<div class="alert"><span class="loading"></span>กำลังค้นหา...</div>';
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=order&booking=${encodeURIComponent(booking)}`)
+          .then(r => r.json());
+
+        if (!res.ok || !res.data) {
+          resultDiv.innerHTML = '<div class="alert error">❌ ไม่พบหมายเลขจองนี้ในระบบ</div>';
+          return;
+        }
+
+        resultDiv.innerHTML = renderOrder(res.data, false);
+      } catch (error) {
+        resultDiv.innerHTML = '<div class="alert error">❌ เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง</div>';
+        console.error('Error:', error);
+      }
+    }
+
+    function renderOrder(o, includeControls) {
+      const statusAtDisplay = o.statusAt || 'ไม่ระบุ';
+      
+      // กำหนดสี badge ตามสถานะ
+      let badgeClass = '';
+      if (o.status.includes('จองสินค้า')) badgeClass = 'warning';
+      else if (o.status.includes('จัดส่ง')) badgeClass = '';
+      else if (o.status.includes('ถึงร้าน') || o.status.includes('รับสินค้า')) badgeClass = 'success';
+
+      const items = o.items.map(it => `
+        <tr>
+          <td>${it.code || '-'}</td>
+          <td>${it.desc || '-'}</td>
+          <td align="right">${Number(it.price || 0).toLocaleString()}</td>
+          <td align="right">${it.qty || 0}</td>
+          <td align="right">${Number(it.amount || 0).toLocaleString()}</td>
+        </tr>
+      `).join('');
+
+      const controls = includeControls ? `
+        <div class="row" style="margin-top:16px; background:#f7fafc; padding:16px; border-radius:10px;">
+          <select id="st-${o.booking}">
+            <option ${o.status === 'จองสินค้า' ? 'selected' : ''}>จองสินค้า</option>
+            <option ${o.status.startsWith('จัดส่งสินค้า') ? 'selected' : ''}>จัดส่งสินค้า (อย่างน้อย 7 วัน)</option>
+            <option ${o.status === 'สินค้าถึงร้านค้าแล้ว' ? 'selected' : ''}>สินค้าถึงร้านค้าแล้ว</option>
+            <option ${o.status === 'ลูกค้ารับสินค้าเรียบร้อย' ? 'selected' : ''}>ลูกค้ารับสินค้าเรียบร้อย</option>
+          </select>
+          <button class="primary" onclick="updateStatus('${o.booking}')">💾 อัปเดตสถานะ</button>
+          <button class="secondary" onclick="printRawBT('${o.booking}')">🖨️ Thermal Print</button>
+          <button class="success" onclick="window.print()">📄 พิมพ์ A4</button>
+        </div>
+      ` : '';
+
+      return `
+        <div class="order-card">
+          <div class="order-header">
+            <div class="booking-number">📋 Booking #${o.booking}</div>
+            <span class="badge ${badgeClass}">${o.status}</span>
+          </div>
+          
+          <div class="muted">
+            👤 ลูกค้า: ${o.customer.name || ''} ${o.customer.last || ''}<br>
+            📧 อีเมล: ${o.customer.email || '-'}<br>
+            📞 เบอร์โทร: ${o.customer.tel || '-'}<br>
+            🕐 อัปเดตล่าสุด: ${statusAtDisplay}
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสสินค้า</th>
+                <th>รายละเอียด</th>
+                <th>ราคา</th>
+                <th>จำนวน</th>
+                <th>รวม</th>
+              </tr>
+            </thead>
+            <tbody>${items}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" align="right"><strong>ยอดรวมทั้งหมด</strong></td>
+                <td align="right"><strong>${Number(o.total || 0).toLocaleString()} บาท</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+          ${controls}
+        </div>
+      `;
+    }
+
+    // ============ ADMIN FUNCTIONS ============
+    function adminLogin() {
+      const pass = document.getElementById('a-pass').value.trim();
+      if (pass !== ADMIN_PASS) {
+        alert('❌ รหัสผ่านไม่ถูกต้อง');
+        return;
+      }
+      
+      adminKey = pass;
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadOrders();
+    }
+
+    function adminLogout() {
+      adminKey = null;
+      document.getElementById('adminLogin').style.display = 'block';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('a-pass').value = '';
+      document.getElementById('a-result').innerHTML = '';
+    }
+
+    async function loadOrders() {
+      if (!adminKey) {
+        alert('❌ กรุณาเข้าสู่ระบบก่อน');
+        return;
+      }
+
+      const box = document.getElementById('a-result');
+      box.innerHTML = '<div class="alert"><span class="loading"></span>กำลังโหลดข้อมูล...</div>';
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=list&adminKey=${encodeURIComponent(adminKey)}`)
+          .then(r => r.json());
+
+        if (!res.ok) {
+          box.innerHTML = '<div class="alert error">❌ โหลดไม่สำเร็จ หรือสิทธิ์ไม่ถูกต้อง</div>';
+          return;
+        }
+
+        if (!res.data || res.data.length === 0) {
+          box.innerHTML = '<div class="alert">ℹ️ ยังไม่มีรายการคำสั่งซื้อในระบบ</div>';
+          return;
+        }
+
+        const html = res.data.map(o => renderOrder(o, true)).join('');
+        box.innerHTML = `<div class="alert success">✅ พบ ${res.data.length} รายการ</div>` + html;
+      } catch (error) {
+        box.innerHTML = '<div class="alert error">❌ เกิดข้อผิดพลาดในการเชื่อมต่อ</div>';
+        console.error('Error:', error);
+      }
+    }
+
+    async function updateStatus(booking) {
+      if (!adminKey) {
+        alert('❌ กรุณาเข้าสู่ระบบก่อน');
+        return;
+      }
+
+      const st = document.getElementById('st-' + booking).value;
+
+      try {
+        const res = await fetch(
+          `${WEB_APP_URL}?action=update&adminKey=${encodeURIComponent(adminKey)}&booking=${encodeURIComponent(booking)}&status=${encodeURIComponent(st)}`
+        ).then(r => r.json());
+
+        if (res.ok) {
+          alert('✅ อัปเดตสถานะเรียบร้อยแล้ว');
+          loadOrders();
+        } else {
+          alert('❌ อัปเดตไม่สำเร็จ กรุณาลองใหม่');
+        }
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+        console.error('Error:', error);
+      }
+    }
+
+    // ===== Thermal Print via RawBT (Sunmi V3 Max) =====
+// ปรับค่าตามเครื่องจริง
+const TH = {
+  cols: 32,          // 58mm ใช้ 32 | 80mm ใช้ 48
+  topMargin: 0,      // บรรทัดเว้นหัว
+  bottomMargin: 4,   // เว้นหางก่อนสั่ง cut (ลอง 3–6)
+  cutMode: 'partial' // 'partial' | 'full'
+};
+
+function lineOf(ch='-', len=TH.cols){ return (ch.repeat(len)).slice(0,len) + '\n'; }
+
+function cutCmd(feed=TH.bottomMargin){
+  let s = '';
+  // ESC d n : feed n lines ก่อนตัด (หลายรุ่นต้อง feed ก่อน)
+  s += '\x1B' + 'd' + String.fromCharCode(Math.max(0, feed));
+  // GS V m : cut
+  s += (TH.cutMode==='full') ? '\x1D'+'V'+'\x01' : '\x1D'+'V'+'\x00';
+  return s;
+}
+
+function escposFor(o){
+  const NL = '\n';
+  let s = '';
+  s += '\x1B@';                // init
+  if (TH.topMargin>0) s += '\x1Bd' + String.fromCharCode(TH.topMargin);
+
+  s += '\x1B!\x38' + 'TOY CITY' + NL;  // double width/height
+  s += '\x1B!\x00';                    // normal
+  s += 'Booking #' + o.booking + NL;
+  s += lineOf('=');
+  s += (o.customer.name||'')+' '+(o.customer.last||'') + NL;
+  s += (o.customer.tel||'')+'  '+(o.customer.email||'') + NL;
+  s += lineOf();
+
+  o.items.forEach(it=>{
+    s += (it.code||'') + '  ' + (it.qty||0) + ' x ' + (it.price||0) + NL;
+    s += (it.desc||'').slice(0, TH.cols) + NL;
+  });
+
+  s += lineOf();
+  s += 'Total: ' + (o.total||0) + NL + NL;
+  s += lineOf(); s += '---- ฉีกตามเส้นนี้ ----' + NL;
+  s += '\x1Bd' + '\x08'; // feed 8 บรรทัด เพื่อฉีกง่าย
+
+  // *** จุดสำคัญ: feed + cut ต่อท้ายทุกออเดอร์ ***
+  s += cutCmd();
+
+  return s;
+}
+
+
+    async function printRawBT(booking) {
+      try {
+        const data = await fetch(`${WEB_APP_URL}?action=order&booking=${encodeURIComponent(booking)}`)
+          .then(r => r.json());
+        
+        if (!data.ok || !data.data) {
+          alert('❌ ไม่พบข้อมูลสำหรับพิมพ์');
+          return;
+        }
+
+        const esc = escposFor(data.data);
+        const b64 = btoa(unescape(encodeURIComponent(esc)));
+
+        // RawBT intent URI
+        const uri = `intent://print/#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;S.b64=${b64};end`;
+        
+        try {
+          window.location.href = uri;
+        } catch (e) {
+          window.location.href = 'rawbt://' + b64;
+        }
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาดในการพิมพ์: ' + error.message);
+        console.error('Print error:', error);
+      }
+    }
+
+    // เช็คว่ามี admin session อยู่หรือไม่ตอน load page
+    window.addEventListener('DOMContentLoaded', function() {
+      console.log('✅ Toy City Order Portal loaded successfully');
+    });
+  </script>
+</body>
+</html>
